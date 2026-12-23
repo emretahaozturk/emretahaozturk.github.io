@@ -8,10 +8,75 @@ const modeNames = {
   kurumsal: "Kurumsal",
 };
 
+const speakBtn = document.getElementById("speakBtn");
+const statusText = document.getElementById("statusText");
+
+function stopSpeaking() {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+  speakBtn.textContent = "🔊 Sesli Oku";
+  speakBtn.classList.remove("speaking");
+}
+
+function speakResult() {
+  if (!("speechSynthesis" in window)) {
+    statusText.textContent = "Tarayıcınız sesli okuma özelliğini desteklemiyor.";
+    return;
+  }
+
+  // Zaten okuyorsa durdur
+  if (window.speechSynthesis.speaking) {
+    stopSpeaking();
+    return;
+  }
+
+  const text = document.getElementById("outputText").textContent.trim();
+
+  if (
+    !text ||
+    text === "Çeviri sonucu burada görünecek..." ||
+    text === "Edebi zeka düşünüyor..." ||
+    text.startsWith("Hata:") ||
+    text.startsWith("Bağlantı hatası:")
+  ) {
+    statusText.textContent = "Okunacak geçerli bir çeviri henüz yok.";
+    return;
+  }
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "tr-TR";
+  utterance.rate = 0.98;
+  utterance.pitch = 1.0;
+
+  // Varsa Türkçe sesi seç
+  const voices = window.speechSynthesis.getVoices();
+  const trVoice = voices.find((v) => v.lang.toLowerCase().startsWith("tr"));
+  if (trVoice) {
+    utterance.voice = trVoice;
+  }
+
+  utterance.onstart = () => {
+    speakBtn.textContent = "⏹️ Durdur";
+    speakBtn.classList.add("speaking");
+  };
+
+  utterance.onend = () => {
+    stopSpeaking();
+  };
+
+  utterance.onerror = () => {
+    stopSpeaking();
+    statusText.textContent = "Sesli okuma sırasında bir sorun oluştu.";
+  };
+
+  window.speechSynthesis.speak(utterance);
+}
+
 async function convertText() {
+  stopSpeaking();
   const raw = document.getElementById("inputText").value.trim();
   const outputBox = document.getElementById("outputText");
-  const statusText = document.getElementById("statusText");
   const convertBtn = document.getElementById("convertBtn");
 
   if (!raw) {
@@ -79,10 +144,11 @@ document.querySelectorAll(".length-btn").forEach((btn) => {
 });
 
 document.getElementById("convertBtn").addEventListener("click", convertText);
+speakBtn.addEventListener("click", speakResult);
 
 document.getElementById("copyBtn").addEventListener("click", () => {
   const text = document.getElementById("outputText").textContent;
   navigator.clipboard.writeText(text).then(() => {
-    document.getElementById("statusText").textContent = "Sonuç panoya kopyalandı.";
+    statusText.textContent = "Sonuç panoya kopyalandı.";
   });
 });
