@@ -1,22 +1,69 @@
-const sozluk = {
-  "aptal": [
-    "zihinsel açıdan minimalist",
-    "kavrayış hızı düşük",
-    "fikri gelişimi henüz tamamlanmamış"
-  ],
-  "salak": [
-    "algıları dinlenme modunda olan",
-    "stratejik düşünme engelli",
-    "mantıkla mesafeli yaşayan"
-  ],
-  "obez": [
-    "yerçekimiyle derin bağlar kurmuş",
-    "metabolizması rölantide çalışan",
-    "kütlesel olarak cömert"
-  ],
-  "saçma": [
-    "mantık sınırlarını zorlayan",
-    "gerçeklikten bağımsız",
-    "hayal gücü yüksek ama temelsiz"
-  ]
-};
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Küfretme, Edebiyatınla Ez | Zihin Çevirici</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Arka plan: Sol mavi (entelektüel silüet), Sağ kırmızı (öfkeli silüet) -->
+  <div class="bg-split" aria-hidden="true">
+    <div class="bg-side bg-left">
+      <svg viewBox="0 0 300 500" class="silhouette svg-blue" preserveAspectRatio="xMidYMax slice">
+        <!-- Entelektüel, aşağılayıcı bakan gözlük/silüet figürü -->
+        <circle cx="150" cy="145" r="55" fill="currentColor" opacity="0.28"/>
+        <path d="M105 140 h35 v18 h-35 z M160 140 h35 v18 h-35 z M140 148 h20" stroke="#60a5fa" stroke-width="4" fill="none" opacity="0.55"/>
+        <path d="M132 180 Q150 172 168 180" stroke="#93c5fd" stroke-width="3" fill="none" opacity="0.55"/>
+        <path d="M70 490 C70 310, 95 235, 150 235 C205 235, 230 310, 230 490 Z" fill="currentColor" opacity="0.26"/>
+        <path d="M150 235 L130 300 L150 320 L170 300 Z" fill="#93c5fd" opacity="0.2"/>
+      </svg>
+    </div>
+    <div class="bg-side bg-right">
+      <svg viewBox="0 0 300 500" class="silhouette svg-red" preserveAspectRatio="xMidYMax slice">
+        <!-- Öfkeli, çatık kaşlı silüet figürü -->
+        <circle cx="150" cy="145" r="58" fill="currentColor" opacity="0.28"/>
+        <path d="M108 132 L140 146 M192 132 L160 146" stroke="#f87171" stroke-width="6" stroke-linecap="round" opacity="0.65"/>
+        <path d="M128 186 Q150 170 172 186" stroke="#fca5a5" stroke-width="4" fill="none" opacity="0.65"/>
+        <path d="M55 490 C55 295, 88 225, 150 225 C212 225, 245 295, 245 490 Z" fill="currentColor" opacity="0.26"/>
+      </svg>
+    </div>
+  </div>
+
+  <main class="container">
+    <header class="hero">
+      <p class="eyebrow">emretahaozturk.dev</p>
+      <h1>Küfretme, <span class="accent-blue">edebiyatınla</span> <span class="accent-red">ez.</span></h1>
+      <p class="subtitle">Öfkeni yaz; kelimelerini Osmanlıca, edebi ya da aşırı kibar bir dille yeniden yoğuralım.</p>
+    </header>
+
+    <section class="card">
+      <label for="inputText" class="field-label">Buraya cümlenizi girin</label>
+      <textarea id="inputText" rows="4" placeholder="Örn: Bu ne saçma iş, tam bir aptal gibi yapmışsın..."></textarea>
+
+      <div class="modes" role="group" aria-label="Çeviri Modu">
+        <button type="button" class="mode-btn active" data-mode="osmanlica">Osmanlı Türkçesi</button>
+        <button type="button" class="mode-btn" data-mode="edebi">Edebi Türkçe</button>
+        <button type="button" class="mode-btn" data-mode="kurumsal">Aşırı Kibar / Kurumsal</button>
+      </div>
+
+      <button type="button" id="convertBtn" class="convert-btn">Dönüştür</button>
+
+      <div class="result-wrap">
+        <div class="result-header">
+          <span class="field-label">Dönüştürülmüş Hali</span>
+          <button type="button" id="copyBtn" class="copy-btn">Kopyala</button>
+        </div>
+        <div id="outputText" class="output-box">Çeviri sonucu burada görünecek...</div>
+        <p id="statusText" class="status-text"></p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Sözlük tabanlı + yazım hatası toleranslı (Levenshtein) dönüşüm motoru</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
