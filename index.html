@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Küfretme, Edebiyatınla Ez | Zihin Çevirici</title>
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
   <div class="bg-split" aria-hidden="true">
@@ -54,7 +54,10 @@
       <div class="result-wrap">
         <div class="result-header">
           <span class="field-label">Dönüştürülmüş Hali</span>
-          <button type="button" id="copyBtn" class="copy-btn">Kopyala</button>
+          <div class="result-actions">
+            <button type="button" id="speakBtn" class="action-btn">🔊 Sesli Oku</button>
+            <button type="button" id="copyBtn" class="action-btn">Kopyala</button>
+          </div>
         </div>
         <div id="outputText" class="output-box">Çeviri sonucu burada görünecek...</div>
         <p id="statusText" class="status-text"></p>
@@ -67,6 +70,6 @@
     </footer>
   </main>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
