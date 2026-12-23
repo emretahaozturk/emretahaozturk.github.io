@@ -17,7 +17,6 @@ body {
   position: relative;
 }
 
-/* Arka plan bölünmüş renk + karakter silüetleri */
 .bg-split {
   position: fixed;
   inset: 0;
@@ -175,8 +174,9 @@ textarea:focus {
   transform: translateY(-1px);
 }
 
-.convert-btn:active {
-  transform: translateY(0);
+.convert-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 .result-wrap {
