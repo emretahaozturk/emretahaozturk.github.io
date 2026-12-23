@@ -1,5 +1,6 @@
 const WORKER_URL = "https://websitecevirici-ai.tahaemreozturk2007.workers.dev";
 let activeMode = "osmanlica";
+let activeLength = "kisa";
 
 const modeNames = {
   osmanlica: "Osmanlı Türkçesi",
@@ -28,7 +29,11 @@ async function convertText() {
     const response = await fetch(WORKER_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: raw, mode: activeMode }),
+      body: JSON.stringify({
+        text: raw,
+        mode: activeMode,
+        length: activeLength,
+      }),
     });
 
     const data = await response.json();
@@ -38,7 +43,9 @@ async function convertText() {
       statusText.textContent = "";
     } else {
       outputBox.textContent = data.result;
-      statusText.textContent = `${modeNames[activeMode]} üslubuyla AI tarafından dönüştürüldü.`;
+      statusText.textContent = `${modeNames[activeMode]} (${
+        activeLength === "kisa" ? "Kısa" : "Uzun"
+      }) üslubuyla AI tarafından dönüştürüldü.`;
     }
   } catch (err) {
     outputBox.textContent = "Bağlantı hatası: Worker adresine ulaşılamadı.";
@@ -54,6 +61,17 @@ document.querySelectorAll(".mode-btn").forEach((btn) => {
     document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     activeMode = btn.dataset.mode;
+    if (document.getElementById("inputText").value.trim()) {
+      convertText();
+    }
+  });
+});
+
+document.querySelectorAll(".length-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".length-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeLength = btn.dataset.length;
     if (document.getElementById("inputText").value.trim()) {
       convertText();
     }
