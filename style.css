@@ -1,0 +1,239 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  background: #0b0e14;
+  color: #f1f5f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Arka plan bölünmüş renk + karakter silüetleri */
+.bg-split {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bg-side {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.bg-left {
+  background: radial-gradient(circle at 30% 40%, rgba(37, 99, 235, 0.35), rgba(11, 14, 20, 0.96) 75%);
+  color: #3b82f6;
+}
+
+.bg-right {
+  background: radial-gradient(circle at 70% 40%, rgba(220, 38, 38, 0.38), rgba(11, 14, 20, 0.96) 75%);
+  color: #ef4444;
+}
+
+.silhouette {
+  width: 100%;
+  max-width: 480px;
+  height: 92vh;
+  opacity: 0.9;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 680px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 8px;
+}
+
+.hero h1 {
+  font-size: clamp(1.9rem, 4.5vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.accent-blue {
+  color: #60a5fa;
+}
+
+.accent-red {
+  color: #f87171;
+}
+
+.subtitle {
+  color: #cbd5e1;
+  font-size: 0.98rem;
+}
+
+.card {
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.field-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  margin-bottom: 8px;
+}
+
+textarea {
+  width: 100%;
+  background: rgba(2, 6, 23, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 12px;
+  color: #f8fafc;
+  font-size: 1rem;
+  padding: 14px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+textarea:focus {
+  border-color: #60a5fa;
+}
+
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.mode-btn {
+  flex: 1 1 140px;
+  background: rgba(30, 41, 59, 0.8);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mode-btn:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+}
+
+.mode-btn.active {
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.85), rgba(220, 38, 38, 0.85));
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.convert-btn {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(90deg, #2563eb, #dc2626);
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.convert-btn:hover {
+  opacity: 0.93;
+  transform: translateY(-1px);
+}
+
+.convert-btn:active {
+  transform: translateY(0);
+}
+
+.result-wrap {
+  margin-top: 22px;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.copy-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.output-box {
+  min-height: 92px;
+  background: rgba(2, 6, 23, 0.82);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: #f8fafc;
+}
+
+.status-text {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  color: #94a3b8;
+  min-height: 18px;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 0.82rem;
+  color: #94a3b8;
+}
+
+@media (max-width: 560px) {
+  .card {
+    padding: 18px;
+  }
+  .silhouette {
+    height: 70vh;
+  }
+}
